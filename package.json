@@ -1,0 +1,15 @@
+{
+  "name": "tikkid",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "tikkid — a kid-friendly short-video playground: post shorts, take on fun challenges, go live together, follow and like.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
