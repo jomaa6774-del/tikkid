@@ -466,6 +466,22 @@ add('DELETE', '/api/users/:username/follow', (ctx) => {
   return { following: false, followers: d.follows.filter((f) => f.followeeId === target.id).length };
 });
 
+add('GET', '/api/creators', (ctx) => {
+  const me = ctx.user;
+  const d = data();
+  const creators = d.users
+    .filter((u) => !me || u.id !== me.id)
+    .map((u) => publicUser(u, me))
+    .sort(
+      (a, b) =>
+        b.stats.followers - a.stats.followers ||
+        b.stats.videos - a.stats.videos ||
+        a.createdAt - b.createdAt
+    )
+    .slice(0, 12);
+  return { creators };
+});
+
 /* -- challenges -- */
 
 function challengeView(c, viewer) {
