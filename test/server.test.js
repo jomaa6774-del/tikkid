@@ -13,7 +13,7 @@ function freePort() {
   return new Promise((resolve, reject) => {
     const srv = net.createServer();
     srv.on('error', reject);
-    srv.listen(0, '127.0.0.1', () => {
+    srv.listen(0, '0.0.0.0', () => {
       const { port } = srv.address();
       srv.close(() => resolve(port));
     });
@@ -28,10 +28,10 @@ let exitPromise;
 before(async () => {
   const port = await freePort();
   dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tikkid-test-'));
-  baseUrl = `http://127.0.0.1:${port}`;
+  baseUrl = `http://0.0.0.0:${port}`;
   child = spawn(process.execPath, [path.join(root, 'src', 'server.js')], {
     cwd: root,
-    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', DATA_DIR: dataDir },
+    env: { ...process.env, PORT: String(port), HOST: '0.0.0.0', DATA_DIR: dataDir },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   exitPromise = new Promise((resolve) => child.once('exit', resolve));
